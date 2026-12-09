@@ -1,11 +1,17 @@
 <?php
 
-session_start();
+declare(strict_types=1);
 
-$_SESSION['time'] = time();
+require_once __DIR__ . '/vendor/autoload.php';
 
-include_once 'Autoload.php';
+require_once __DIR__ . '/Autoload.php';
 
-include_once 'config.php';
+require_once __DIR__ . '/config.php';
 
-include_once 'rotas.php';
+use Core\Application;
+
+// Create and run the application
+$app = Application::getInstance();
+$app->run();
+
+// require_once __DIR__ . '/routes.php';

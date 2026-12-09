@@ -15,6 +15,8 @@ $path = explode('/', ltrim($uri_parse, '/'));
 //print_r($path);
 //return;
 
+($_SESSION["logger"])->info(session_id() . " " . $uri_parse);
+
 try {
     switch ($uri_parse) {
         // Rotas para serviços de usuários
