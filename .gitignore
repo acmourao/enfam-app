@@ -1,5 +1,9 @@
 # exclude everything except directory foo/bar
-*
+/*
+composer.lock
+/App/vendor
+/App/assets/js/vendor
+/App/*.log
 !/App
 !.env
 !.gitignore
