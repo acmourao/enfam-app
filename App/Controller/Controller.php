@@ -10,13 +10,13 @@ abstract class Controller
             header("Location: /error.php");
     }
 
-    protected static function jsonOutput($data)
+    protected static function jsonOutput(mixed $data)
     {
         header('Content-Type: application/json');
         echo json_encode($data);
     }
 
-    protected static function rawOutput($data)
+    protected static function rawOutput(mixed $data)
     {
         header('Content-Type: application/octet-stream');
         echo json_encode($data);

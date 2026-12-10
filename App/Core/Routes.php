@@ -39,10 +39,17 @@ class Routes
         $this->router->get('/login', [LoginController::class, 'login']);
         $this->router->get('/logoff', [LoginController::class, 'logoff']);
         $this->router->get('/usuarios', [UsuariosController::class, 'index']);
-        $this->router->get('/usuarios/get/{id}', [UsuariosController::class, 'get']);
-        $this->router->post('/usuarios/save', [UsuariosController::class, 'save']);
+        //$this->router->get('/usuario/{id:\d+}', [UsuariosController::class, 'get'])
+        $this->router->get('/usuario/{id:\d+}', function (int $id) {
+            return UsuariosController::find($id);
+        });
+        $this->router->post('/usuario/save', [UsuariosController::class, 'save']);
         $this->router->get('/ufs', [EstadosController::class, 'index']);
-        $this->router->get('/uf/get/{id}', [EstadosController::class, 'get']);
+        //$this->router->get('/uf/{id:\d+}', [EstadosController::class, 'get']);
+        $this->router->get('/uf/{uf}', function ($uf) {
+            return EstadosController::find($uf);
+        });
+
         // // Protected routes
         // $this->router->group(['before' => 'auth'], function($router) {
         //     $router->get('/blog/create', [BlogController::class, 'index']);
@@ -56,11 +63,10 @@ class Routes
     public function dispatch(): void
     {
         try {
-            $response = $this->dispatcher->dispatch(
-                $_SERVER['REQUEST_METHOD'],
-                parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
-            );
-            echo $response;
+            $uri_parse = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+            $response = $this->dispatcher->dispatch($_SERVER['REQUEST_METHOD'],$uri_parse);
+            echo $response;           
+            Application::getInstance()->getLogger()->info(session_id() . " " . $uri_parse);
         } catch (HttpRouteNotFoundException $e) {
             $this->handleNotFound();
         } catch (\Exception $e) {
@@ -74,7 +80,8 @@ class Routes
     }
 
     private function handleError(\Exception $e): void
-    {   echo $e->getMessage();
+    {
+        echo $e->getMessage();
         http_response_code(500);
     }
 }

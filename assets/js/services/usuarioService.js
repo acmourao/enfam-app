@@ -5,7 +5,7 @@ app.service('usuarioService', ['httpService', function ($httpService) {
     }
 
     this.getUnique = function ($id) {
-        return $httpService.getUnique('/usuario/get/' + $id)
+        return $httpService.getUnique('/usuario/' + $id)
     }
 
     this.save = function ($req) {

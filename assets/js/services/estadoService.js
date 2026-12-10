@@ -5,7 +5,7 @@ app.service('estadoService', ['httpService', function ($httpService) {
     }
 
     this.getUnique = function ($id) {
-        return $httpService.getUnique('/uf/get/' + $id)
+        return $httpService.getUnique('/uf/' + $id)
     }
 
 }]);

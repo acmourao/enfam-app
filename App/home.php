@@ -2,7 +2,7 @@
 
 <main class="container-sm p-3">
 
-    <img src="http://localhost:8083/assets/img/bg.jpg" class="rounded mx-auto d-block" style="width:100%">
+    <img src="http://enfam-app:8080/img/bg.jpg" class="rounded mx-auto d-block" style="width:100%">
 
 </main>
 

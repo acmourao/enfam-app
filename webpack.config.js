@@ -1,21 +1,21 @@
 module.exports = {
-    context: __dirname + '/public',
+    context: __dirname + '/assets',
     name: 'sampleApp',
     mode: 'production',
     entry: {
         app: [
-            './assets/js/services/httpService.js',
-            './assets/js/services/usuarioService.js',
-            './assets/js/services/estadoService.js',
-            './assets/js/services/cadastroService.js',
-            './assets/js/controllers/mainController.js',
-            './assets/js/controllers/usuarioController.js',
-            './assets/js/modules/directives.js',
-            './assets/js/modules/filters.js'
+            './js/services/httpService.js',
+            './js/services/usuarioService.js',
+            './js/services/estadoService.js',
+            './js/services/cadastroService.js',
+            './js/controllers/mainController.js',
+            './js/controllers/usuarioController.js',
+            './js/modules/directives.js',
+            './js/modules/filters.js'
         ]
     },
     output: {
-        path: __dirname + '/public/assets/js/vendor',
+        path: __dirname + '/assets/js/vendor',
         filename: 'bundle.js'
     },
     plugins: [

@@ -17,7 +17,7 @@ class EstadosDAO extends DAO
      * Retorna um registros por Id
      */
 
-    function get($sigla)
+    function find(mixed $sigla)
     {
         return parent::where("SELECT * FROM educaenfam.estados WHERE sigla = ?", [$sigla]);
     }

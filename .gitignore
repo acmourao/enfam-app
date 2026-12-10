@@ -5,6 +5,7 @@ composer.lock
 /App/assets/js/vendor
 /App/*.log
 !/App
+!/assets
 !.env
 !.gitignore
 !composer.json

@@ -21,12 +21,12 @@ class UsuariosDAO extends DAO
      * Retorna um registros por Id
      */
 
-    function get($id)
+    function find(int $id)
     {
         return parent::where("SELECT * FROM educaenfam.vwusuarios WHERE id = ?", [$id]);
     }
 
-    function save($request)
+    function save(mixed $request)
     {
         $mysqldate = null;
         if (isset($request->nascimento)) {
@@ -37,8 +37,8 @@ class UsuariosDAO extends DAO
             "WHERE id = ?", [$request->cpf, $request->nome, $request->email, $request->telefone, $request->remember_token, $mysqldate, $request->id]);
     }
 
-    public function filtro($nome)
+    public function filtro(mixed $nome)
     {
-        return parent::where("call buscaUser(?)", $nome);
+        return parent::where("call buscaUser(?)", [$nome]);
     }
 }

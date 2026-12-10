@@ -11,9 +11,9 @@ class EstadosController extends Controller
         parent::isProtected();
         parent::jsonOutput((new EstadosDAO)->getAll());
     }
-    public static function get($sigla)
+    public static function find(mixed $sigla)
     {
         parent::isProtected();
-        parent::jsonOutput((new EstadosDAO)->get($sigla));
+        parent::jsonOutput((new EstadosDAO)->find($sigla));
     }
 }

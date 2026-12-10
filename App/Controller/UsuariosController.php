@@ -11,10 +11,10 @@ class UsuariosController extends Controller
         parent::isProtected();
         parent::jsonOutput((new UsuariosDAO)->getAll());
     }
-    public static function get($id)
+    public static function find(int $id)
     {
         parent::isProtected();
-        parent::jsonOutput((new UsuariosDAO)->get($id));
+        parent::jsonOutput((new UsuariosDAO)->find($id));
     }
     public static function save()
     {
