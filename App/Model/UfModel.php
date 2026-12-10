@@ -4,7 +4,7 @@ namespace Model;
 
 class UfModel
 {
-    public $sigla;
-    public $nome;
-    public $capital;
+    // public $sigla;
+    // public $nome;
+    // public $capital;
 }

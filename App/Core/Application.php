@@ -14,7 +14,7 @@ class Application
     private static ?Application $instance = null;
     private Routes $routes;
     private Container $container;
-    private Logger $logger;
+    public Logger $logger;
 
     private function __construct()
     {
@@ -33,34 +33,27 @@ class Application
 
     private function initialize(): void
     {
-        $this->logger = new Logger('enfam-app');
-        $this->logger->pushHandler(new StreamHandler('/tmp/enfam-app.log', \Monolog\Level::Info));
-        
         // Start session
         $this->startSession();
-
         // Initialize routes
-        $this->logger->info("Inicializando rotas ... " . session_id());
         $this->routes = new Routes();
+
     }
 
 
     private function startSession(): void
     {
-        if (session_status() === PHP_SESSION_NONE) {
+        if (session_status() == PHP_SESSION_NONE) {
             session_start();
-            $this->logger->info("Inicializando session ... " . session_id());
+            $this->logger = new Logger('enfam-app');
+            $this->logger->pushHandler(new StreamHandler('/tmp/enfam-app.log', \Monolog\Level::Info));
+            //$this->logger->info("Inicializando application ... " . session_id());
         }
     }
 
     public function getContainer(): Container
     {
         return $this->container;
-    }
-
-    public function getLogger(): Logger
-    {
-        return $this->logger;
     }
 
     public function run(): void

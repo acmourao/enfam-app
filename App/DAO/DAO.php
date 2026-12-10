@@ -4,6 +4,7 @@ namespace DAO;
 
 use PDO;
 use DAO\DB;
+use Core\Application;
 
 class DAO
 {
@@ -17,12 +18,14 @@ class DAO
     function select($qry)
     {
         $stmt = self::$db->query($qry);
+        Application::getInstance()->logger->info($qry);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     function where($qry, $param)
     {
         $stmt = self::$db->prepare($qry);
+        Application::getInstance()->logger->info($qry . " " . json_encode($param));
         $stmt->execute($param);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -30,6 +33,7 @@ class DAO
     function update($qry, $param)
     {
         $stmt = self::$db->prepare($qry);
+        Application::getInstance()->logger->info($qry . " " . json_encode($param));
         return $stmt->execute($param);
     }
 }

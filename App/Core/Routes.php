@@ -39,16 +39,10 @@ class Routes
         $this->router->get('/login', [LoginController::class, 'login']);
         $this->router->get('/logoff', [LoginController::class, 'logoff']);
         $this->router->get('/usuarios', [UsuariosController::class, 'index']);
-        //$this->router->get('/usuario/{id:\d+}', [UsuariosController::class, 'get'])
-        $this->router->get('/usuario/{id:\d+}', function (int $id) {
-            return UsuariosController::find($id);
-        });
+        $this->router->get('/usuario/{id:\d+}', [UsuariosController::class, 'find']);
         $this->router->post('/usuario/save', [UsuariosController::class, 'save']);
         $this->router->get('/ufs', [EstadosController::class, 'index']);
-        //$this->router->get('/uf/{id:\d+}', [EstadosController::class, 'get']);
-        $this->router->get('/uf/{uf}', function ($uf) {
-            return EstadosController::find($uf);
-        });
+        $this->router->get('/uf/{uf:\d+}', [EstadosController::class, 'find']);
 
         // // Protected routes
         // $this->router->group(['before' => 'auth'], function($router) {
@@ -64,9 +58,8 @@ class Routes
     {
         try {
             $uri_parse = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-            $response = $this->dispatcher->dispatch($_SERVER['REQUEST_METHOD'],$uri_parse);
-            echo $response;           
-            Application::getInstance()->getLogger()->info(session_id() . " " . $uri_parse);
+            $this->dispatcher->dispatch($_SERVER['REQUEST_METHOD'],$uri_parse);
+            Application::getInstance()->logger->info(session_id() . " " . $uri_parse);
         } catch (HttpRouteNotFoundException $e) {
             $this->handleNotFound();
         } catch (\Exception $e) {
