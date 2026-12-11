@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Core;
+namespace EnfamApp\Core;
 
 use Phroute\Phroute\HandlerResolverInterface;
-use Core\Container;
+use EnfamApp\Core\Container;
 
 class PhrouteHandlerResolver implements HandlerResolverInterface
 {

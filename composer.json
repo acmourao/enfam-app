@@ -1,0 +1,25 @@
+{
+    "name": "amourao/enfam-app",
+    "description": "The description of my awesome PHP application",
+    "type": "project",
+    "require": {
+        "monolog/monolog": "^3.13",
+        "phroute/phroute": "^2.2"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "acmourao",
+            "email": "amourao@gmail.com"
+        }
+    ],
+    "autoload": {
+        "files": ["App/config.php"],
+        "psr-4": {
+            "EnfamApp\\": "App/"
+        }
+    },
+    "archive": {
+        "exclude": ["vendor", ".DS_Store", "*.log"]
+    }   
+}

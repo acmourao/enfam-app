@@ -1,10 +1,10 @@
 <?php
 
-namespace DAO;
+namespace EnfamApp\DAO;
 
 use PDO;
-use DAO\DB;
-use Core\Application;
+use EnfamApp\DAO\DB;
+use EnfamApp\Core\Application;
 
 class DAO
 {

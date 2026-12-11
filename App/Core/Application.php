@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Core;
+namespace EnfamApp\Core;
 
-use Core\Container;
-use Core\Routes;
+use EnfamApp\Core\Container;
+use EnfamApp\Core\Routes;
 use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
 

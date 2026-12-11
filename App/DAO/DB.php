@@ -1,6 +1,6 @@
 <?php
 
-namespace DAO;
+namespace EnfamApp\DAO;
 
 use PDO;
 use PDOException;

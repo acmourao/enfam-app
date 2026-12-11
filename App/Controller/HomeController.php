@@ -1,6 +1,6 @@
 <?php
 
-namespace Controller;
+namespace EnfamApp\Controller;
 
 class HomeController extends Controller
 {

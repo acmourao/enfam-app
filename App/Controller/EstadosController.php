@@ -1,8 +1,8 @@
 <?php
 
-namespace Controller;
+namespace EnfamApp\Controller;
 
-use DAO\EstadosDAO;
+use EnfamApp\DAO\EstadosDAO;
 
 class EstadosController extends Controller
 {

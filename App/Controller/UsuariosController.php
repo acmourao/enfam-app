@@ -1,8 +1,8 @@
 <?php
 
-namespace Controller;
+namespace EnfamApp\Controller;
 
-use DAO\UsuariosDAO;
+use EnfamApp\DAO\UsuariosDAO;
 
 class UsuariosController extends Controller
 {

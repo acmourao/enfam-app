@@ -1,6 +1,6 @@
 <?php
 
-namespace Controller;
+namespace EnfamApp\Controller;
 
 abstract class Controller
 {

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Core;
+namespace EnfamApp\Core;
 
 use Phroute\Phroute\RouteCollector;
 use Phroute\Phroute\Dispatcher;
 use Phroute\Phroute\Exception\HttpRouteNotFoundException;
-use Core\Container;
-use Core\PhrouteHandlerResolver;
-use Controller\{
+use EnfamApp\Core\Container;
+use EnfamApp\Core\PhrouteHandlerResolver;
+use EnfamApp\Controller\{
     HomeController,
     LoginController,
     UsuariosController,
