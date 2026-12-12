@@ -38,7 +38,6 @@ class Routes
 
         // Auth routes
         $this->router->filter('auth', function () {
-            //print_r($_SESSION);
             if ($_SESSION["usuario"] == null) {
                 header('Location: /login.php');
             }

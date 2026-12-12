@@ -97,12 +97,10 @@ app.directive('maskPhoneNumber', function () {
                 if (fromModel == null)
                     return null;
                 fromModel = maskPhoneNumberBR(fromModel);
-                console.log(fromModel);
                 return fromModel;
             });
             ngModel.$parsers.push(function (fromField) {
                 fromField = onlyNumbers(fromField);
-                console.log(fromField);
                 return fromField;
             });
             element.bind("keyup", function () {
@@ -124,11 +122,9 @@ app.directive('cpfCnpj', function () {
             ngModel.$formatters.push(function (fromModel) {
                 if (fromModel == null)
                     return null;
-                // console.log(fromModel);
                 return maskPersonPINBR(fromModel);
             });
             ngModel.$parsers.push(function (fromField) {
-                // console.log(fromField);
                 return onlyNumbers(fromField);
             });
             element.bind("keyup", function () {

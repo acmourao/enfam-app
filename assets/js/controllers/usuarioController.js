@@ -19,11 +19,8 @@ app.controller('usuarioController', ['$scope', 'cadastroService', function ($sco
     $scope.salvarUsuario = function () {
 
         $scope.msg = (cadastroService.save($scope.usuario));
-
-        if ($scope.msg == 'OK') {
-            appInfo('registro salvo com sucesso!');
-            //document.getElementById("closeModalButton").click();
-        }
+        appInfo($scope.msg);
+        document.getElementById("closeModalButton").click();
     }
 
 }]);
