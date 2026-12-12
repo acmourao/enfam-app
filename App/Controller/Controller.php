@@ -4,10 +4,13 @@ namespace EnfamApp\Controller;
 
 abstract class Controller
 {
-    protected static function isProtected()
+    public static function isProtected()
     {
-        if (!isset($_SESSION["usuario_logado"]))
+        if ($_SESSION["usuario"] == null) {
             header("Location: /error.php");
+            return false;
+        }
+        return true;
     }
 
     protected static function jsonOutput(mixed $data)

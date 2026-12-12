@@ -34,23 +34,35 @@ class Routes
     private function registerRoutes(): void
     {
         // Public routes
-        $this->router->get('/', [HomeController::class, 'index']);
-        // Auth routes
-        $this->router->get('/login', [LoginController::class, 'login']);
-        $this->router->get('/logoff', [LoginController::class, 'logoff']);
-        $this->router->get('/usuarios', [UsuariosController::class, 'index']);
-        $this->router->get('/usuario/{id:\d+}', [UsuariosController::class, 'find']);
-        $this->router->post('/usuario/save', [UsuariosController::class, 'save']);
-        $this->router->get('/ufs', [EstadosController::class, 'index']);
-        $this->router->get('/uf/{uf:\d+}', [EstadosController::class, 'find']);
+        $this->router->post('/login', [LoginController::class, 'login']);
 
+        // Auth routes
+        $this->router->filter('auth', function () {
+            //print_r($_SESSION);
+            if ($_SESSION["usuario"] == null) {
+                header('Location: /login.php');
+            }
+        });
         // // Protected routes
-        // $this->router->group(['before' => 'auth'], function($router) {
-        //     $router->get('/blog/create', [BlogController::class, 'index']);
-        //     $router->post('/blog/create', [BlogController::class, 'create']);
-        //     $router->get('/blog/edit/{id:\d+}', [BlogController::class, 'edit']);
-        //     $router->post('/blog/edit/{id:\d+}', [BlogController::class, 'update']);
-        //     $router->get('/blog/delete/{id:\d+}', [BlogController::class, 'delete']);
+        $this->router->group(['before' => 'auth'], function($router) {
+            $router->get('/', [HomeController::class, 'index']);
+            $router->get('/logoff', [LoginController::class, 'logoff']);
+            $router->get('/usuarios', [UsuariosController::class, 'index']);
+            $router->get('/usuario/{id:\d+}', [UsuariosController::class, 'find']);
+            $router->post('/usuario/save', [UsuariosController::class, 'save']);
+            $router->get('/ufs', [EstadosController::class, 'index']);
+            $router->get('/uf/{uf:\d+}', [EstadosController::class, 'find']);
+        });
+        // $this->router->group(['prefix' => 'admin'], function ($router) {
+        //     $router->get('pages', function () {
+        //         return 'page management';
+        //     });
+        // });
+        // $this->router->filter('statsStart', function () {
+        //     setPageStartTime(microtime(true));
+        // });
+        // $this->router->filter('statsComplete', function () {
+        //     var_dump('Page load time: ' . (microtime(true) - getPageStartTime()));
         // });
     }
 

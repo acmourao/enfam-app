@@ -1,3 +1,6 @@
+<?php
+$_SESSION['redirect_after_login'] = '/';
+?>
 <!DOCTYPE html>
 <html lang="pt-br" data-bs-theme="dark" ng-app="sampleApp">
 
@@ -21,10 +24,9 @@
 
                     <h1>Página não encontrada</h1>
                     <p>
-                        <a class="btn btn-danger" href="/login">
-                            Login
+                        <a class="btn btn-danger" href="/login.php">
+                            Login para acessar o sistema
                         </a>
-
                 </div>
             </div>
         </div>

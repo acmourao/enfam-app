@@ -18,7 +18,7 @@
             <img class="img-fluid" src="http://enfam-app:8080/img/logo.png" height=auto>
             <h4>Escola Nacional de Formação de Magistrados</h4>
             <div class="row">
-                <div class="col-sm-8">
+                <div class="col-sm-12">
                     <div class="container text-bg-dark">
                         <ul class="nav nav-pills">
                             <li class="nav-item">

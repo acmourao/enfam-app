@@ -1,6 +1,8 @@
 <?php
 
-define("PATH_VIEW", dirname(__FILE__) . '/');
+define("BASE_PATH", dirname(__FILE__) . '/');
+
+define("PATH_VIEW", BASE_PATH . '/views');
 
 date_default_timezone_set('America/Sao_Paulo');
 
