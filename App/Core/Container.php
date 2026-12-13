@@ -6,13 +6,20 @@ namespace EnfamApp\Core;
 
 use Exception;
 use ReflectionClass;
+use Monolog\Handler\StreamHandler;
+use Monolog\Logger;
 
 class Container
 {
     private static ?Container $instance = null;
     private array $registry = [];
-
-    private function __construct(){}
+    public Logger $logger;
+    
+    private function __construct(){
+        $this->logger = new Logger('enfam-app');
+        $this->logger->pushHandler(new StreamHandler('/tmp/enfam-app.log', \Monolog\Level::Info));
+        $this->logger->info(session_id() . " Container initialized");
+    }
 
     public static function getInstance(): self
     {

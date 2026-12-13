@@ -29,6 +29,7 @@ class Routes
         $this->registerRoutes();
         $resolver = new PhrouteHandlerResolver($this->container);
         $this->dispatcher = new Dispatcher($this->router->getData(), $resolver);
+        $this->container->logger->info(session_id() . " Routes initialized");
     }
 
     private function registerRoutes(): void
@@ -70,7 +71,7 @@ class Routes
         try {
             $uri_parse = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
             $this->dispatcher->dispatch($_SERVER['REQUEST_METHOD'],$uri_parse);
-            Application::getInstance()->logger->info(session_id() . " " . $uri_parse);
+            $this->container->logger->info(session_id() . " " . $uri_parse);
         } catch (HttpRouteNotFoundException $e) {
             $this->handleNotFound();
         } catch (\Exception $e) {
