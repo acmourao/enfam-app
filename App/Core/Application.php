@@ -6,8 +6,7 @@ namespace EnfamApp\Core;
 
 use EnfamApp\Core\Container;
 use EnfamApp\Core\Routes;
-use Monolog\Handler\StreamHandler;
-use Monolog\Logger;
+use Swoole\Http\Request;
 
 class Application
 {
