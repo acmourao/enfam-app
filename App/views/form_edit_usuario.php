@@ -1,4 +1,4 @@
-<?php include_once '../includes/cabecalho.php' ?>
+<?php include '../includes/cabecalho.php' ?>
 
 <main>
     <div class="container-xxl bd-gutter mt-3 bd-layout" ng-controller="usuarioController"
@@ -79,4 +79,4 @@
         </div>
 </main>
 
-<?php include_once '../includes/rodape.php' ?>
+<?php include '../includes/rodape.php' ?>

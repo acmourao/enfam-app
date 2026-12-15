@@ -2,7 +2,7 @@
 
 namespace EnfamApp\Model;
 
-class UfModel
+class UfModel extends Model
 {
     // public $sigla;
     // public $nome;

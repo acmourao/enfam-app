@@ -4,6 +4,15 @@ namespace EnfamApp\DAO;
 
 class UsuariosDAO extends DAO
 {
+    private static ?UsuariosDAO $instance = null;
+
+    public static function getInstance(): UsuariosDAO
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
 
     /**
      * Retorna todos os registros da tabela 

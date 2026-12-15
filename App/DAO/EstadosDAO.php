@@ -4,7 +4,15 @@ namespace EnfamApp\DAO;
 
 class EstadosDAO extends DAO
 {
+    private static ?EstadosDAO $instance = null;
 
+    public static function getInstance(): EstadosDAO
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
     /**
      * Retorna todos os registros da tabela 
      */

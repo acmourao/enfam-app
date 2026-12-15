@@ -8,14 +8,14 @@ class UsuariosController extends Controller
 {
     public static function index()
     {
-        parent::jsonOutput((new UsuariosDAO)->getAll());
+        parent::jsonOutput(UsuariosDAO::getInstance()->getAll());
     }
     public static function find(int $id)
     {
-        parent::jsonOutput((new UsuariosDAO)->find($id));
+        parent::jsonOutput(UsuariosDAO::getInstance()->find($id));
     }
     public static function save()
     {
-        return parent::jsonOutput((new UsuariosDAO)->save(parent::request()));
+        return parent::jsonOutput(UsuariosDAO::getInstance()->save(parent::request()));
     }
 }

@@ -1,7 +1,7 @@
 app.service('estadoService', ['httpService', function ($httpService) {
 
     this.get = function () {
-        return $httpService.get("/ufs")
+        return $httpService.get("/api/ufs")
     }
 
     this.getUnique = function ($id) {

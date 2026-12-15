@@ -1,6 +1,3 @@
-<?php
-$_SESSION['redirect_after_login'] = '/';
-?>
 <!DOCTYPE html>
 <html lang="pt-br" data-bs-theme="dark" ng-app="sampleApp">
 
@@ -11,7 +8,7 @@ $_SESSION['redirect_after_login'] = '/';
     <meta name="author" content="Anderson C M">
     <meta name="generator" content="Anderson 0.84.0">
     <title>educaenfam - Sistema de Gestão Escolar para o ENFAM</title>
-    <?php include_once 'includes/css_config.php' ?>
+    <?php include 'includes/css_config.php' ?>
 </head>
 
 <main class="container-sm p-3">
@@ -34,6 +31,6 @@ $_SESSION['redirect_after_login'] = '/';
 
 </main>
 
-<?php include_once 'includes/rodape.php' ?>
+<?php include'includes/rodape.php' ?>
 
 </html>

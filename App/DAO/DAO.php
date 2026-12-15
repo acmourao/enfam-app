@@ -16,6 +16,7 @@ class DAO
     {
         self::$db = DB::getInstance();
         $this->container = Application::getInstance()->getContainer();
+        $this->container->logger->info(static::class . " iniciado ...");
     }
 
     function select($qry)

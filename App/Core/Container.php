@@ -18,7 +18,7 @@ class Container
     private function __construct(){
         $this->logger = new Logger('enfam-app');
         $this->logger->pushHandler(new StreamHandler('/tmp/enfam-app.log', \Monolog\Level::Info));
-        $this->logger->info(session_id() . " Container initialized");
+        $this->logger->info("Container initialized ...");
     }
 
     public static function getInstance(): self

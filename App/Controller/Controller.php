@@ -2,27 +2,16 @@
 
 namespace EnfamApp\Controller;
 
+use EnfamApp\Core\Application;
+
 abstract class Controller
 {
-    public static function isProtected()
-    {
-        if ($_SESSION["usuario"] == null) {
-            header("Location: /error.php");
-            return false;
-        }
-        return true;
-    }
-
     protected static function jsonOutput(mixed $data)
     {
-        header('Content-Type: application/json');
-        echo json_encode($data);
-    }
-
-    protected static function rawOutput(mixed $data)
-    {
-        header('Content-Type: application/octet-stream');
-        echo json_encode($data);
+        // header('Content-Type: application/json');
+        // echo json_encode($data);
+        Application::getInstance()->getRoutes()->getResponse()->header('Content-Type', 'application/json');
+        Application::getInstance()->getRoutes()->getResponse()->end(json_encode($data));
     }
 
     protected static function request()

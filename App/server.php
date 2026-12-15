@@ -8,22 +8,23 @@ use Swoole\Http\Server;
 
 class ServidorWeb
 {
-    private Server $server;
+    private Server $http;
 
     public function __construct(string $host, int $port)
     {
-        $this->server = new Server($host, $port);
-        $this->server->on('request', [$this, 'handleRequest']);
+        $this->http  = new Server($host, $port);
+        $this->http->on('request', [$this, 'handleRequest']);
     }
 
     public function start(): void
     {
-        echo "Servidor web iniciado em http://{$this->server->host}:{$this->server->port}\n";
+        echo "Servidor web iniciado em http://{$this->http->host}:{$this->http->port}\n";
         $this->server->start();
     }
 
     public function handleRequest(Request $request, Response $response): void
     {
+
         $this->initializeGlobalsFromRequest($request);
 
         // $this->startSession();

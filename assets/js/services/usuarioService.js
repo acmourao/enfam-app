@@ -1,7 +1,7 @@
 app.service('usuarioService', ['httpService', function ($httpService) {
 
     this.get = function () {
-        return $httpService.get("/usuarios")
+        return $httpService.get("/api/usuarios")
     }
 
     this.getUnique = function ($id) {
