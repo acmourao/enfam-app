@@ -2,10 +2,9 @@
 /*
 composer.lock
 /App/vendor
-/App/assets/js/vendor
-/App/*.log
+/App/public/js/vendor
 !/App
-!/assets
+!/public
 !.env
 !.gitignore
 !composer.json

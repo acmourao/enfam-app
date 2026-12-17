@@ -1,9 +1,24 @@
-<?php include 'includes/cabecalho.php' ?>
+<?php require INCL_PATH . 'cabecalho.php' ?>
+<div class="container text-white">
 
-<main class="container-sm p-3">
+    <div class="row">
 
-    <img src="http://enfam-app:8080/img/bg.jpg" class="rounded mx-auto d-block" style="width:100%">
+        <span class="badge text-dark bg-warning">
 
-</main>
+            AVISOS IMPORTES VEM AQUI!!
 
-<?php include 'includes/rodape.php' ?>
+        </span>
+        <br>
+        <span class="badge text-dark-emphasis">
+            TELA COM SCROLL INFINITO ESTILO REDE SOCIAL..
+        </span>
+
+    </div>
+    <hr>
+
+    <span class="badge">
+        $Prompt com ChatGPT aqui ...
+    </span>
+
+</div>
+<?php require INCL_PATH . 'rodape.php' ?>

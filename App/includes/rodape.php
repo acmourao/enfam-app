@@ -23,7 +23,7 @@
     </div>
 </footer>
 
-<?php include 'js_config.php' ?>
+<?php require INCL_PATH . 'js_config.php' ?>
 
 </body>
 

@@ -1,4 +1,4 @@
-<?php include '../includes/cabecalho.php' ?>
+<?php require INCL_PATH . 'cabecalho.php' ?>
 
 <main>
     <div class="container-xxl bd-gutter mt-3 bd-layout" ng-controller="usuarioController" ng-init="init()">
@@ -74,4 +74,4 @@
 
 </main>
 
-<?php include '../includes/rodape.php' ?>
+<?php require INCL_PATH . 'rodape.php' ?>

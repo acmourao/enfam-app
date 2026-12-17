@@ -4,8 +4,6 @@ namespace EnfamApp\DAO;
 
 use PDO;
 use PDOException;
-use EnfamApp\Core\Application;
-use EnfamApp\Core\Container;
 
 /*  
   * Constantes de parâmetros para configuração da conexão  
@@ -22,7 +20,6 @@ class DB extends PDO
     * Atributo estático para instância do PDO  
     */
     private static $pdo;
-    private Container $container;
 
     // Conectar a um banco de dados de teste
 
@@ -30,10 +27,7 @@ class DB extends PDO
     /*  
     * Escondendo o construtor da classe  
     */
-    private function __construct() {
-        $this->container = Application::getInstance()->getContainer();
-        $this->container->logger->info("PDO iniciado ...");
-    }
+    private function __construct() {}
 
     /*  
     * Método estático para retornar uma conexão válida  
@@ -45,7 +39,7 @@ class DB extends PDO
             try {
                 self::$pdo = new PDO(DSN, USER, PASSWORD, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
                 self::$pdo->setAttribute(PDO::MYSQL_ATTR_INIT_COMMAND, "SET NAMES 'utf8'");
-                echo "\nConnected to the database successfully !!\n";
+                // echo "\nConnected to the database successfully !!\n";
             } catch (PDOException $e) {
                 print "Erro Conexão DB:: " . $e->getMessage();
             }

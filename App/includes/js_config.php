@@ -6,6 +6,6 @@
 <script defer src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
 <script defer src="http://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/js/toastr.js"></script>
-<script defer src="http://enfam-app:8080/js/app/common.js"></script>
-<script defer src="http://enfam-app:8080/js/modules/modules.js"></script>
-<script defer src="http://enfam-app:8080/js/vendor/bundle.js"></script>
+<script defer src="http://enfam-app:8083/js/app/common.js"></script>
+<script defer src="http://enfam-app:8083/js/modules/modules.js"></script>
+<script defer src="http://enfam-app:8083/js/vendor/bundle.js"></script>

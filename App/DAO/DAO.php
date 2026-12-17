@@ -4,7 +4,7 @@ namespace EnfamApp\DAO;
 
 use PDO;
 use EnfamApp\DAO\DB;
-use EnfamApp\Core\Application;
+use EnfamApp\Core\Api;
 use EnfamApp\Core\Container;
 
 class DAO
@@ -15,7 +15,7 @@ class DAO
     function __construct()
     {
         self::$db = DB::getInstance();
-        $this->container = Application::getInstance()->getContainer();
+        $this->container = Api::getInstance()->getContainer();
         $this->container->logger->info(static::class . " iniciado ...");
     }
 

@@ -1,6 +1,6 @@
 module.exports = {
-    context: __dirname + '/assets',
-    name: 'sampleApp',
+    context: __dirname + '/public',
+    name: 'enfam-App',
     mode: 'production',
     entry: {
         app: [
@@ -15,7 +15,7 @@ module.exports = {
         ]
     },
     output: {
-        path: __dirname + '/assets/js/vendor',
+        path: __dirname + '/public/js/vendor',
         filename: 'bundle.js'
     },
     plugins: [
