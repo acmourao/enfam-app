@@ -20,11 +20,11 @@
             <tbody>
                 <tr ng-repeat="usr in usuarios track by usr.id">
                     <td class="table-active"> {{ usr.id }}</td>
-                    <td class="table-light"> {{ usr.nome }} </td>
-                    <td class="table-warning"> {{ usr.cpf | cpfCnpj }}</td>
-                    <td class="table-info"> {{ usr.email }} </td>
-                    <td class="table-success"> {{ usr.telefone | phone }} </td>
-                    <td class="table-danger"> {{ usr.nascimento | datePtBr }} </td>
+                    <td> {{ usr.nome }} </td>
+                    <td> {{ usr.cpf | cpfCnpj }}</td>
+                    <td> {{ usr.email }} </td>
+                    <td> {{ usr.telefone | phone }} </td>
+                    <td> {{ usr.nascimento | datePtBr }} </td>
                     <td>
                         <i ng-click="editarUsuario(usr.id)" class="bi bi-blockquote-left align-middle text-center"
                             style="font-size: 18px; color: rgb(13, 204, 140);"></i>
@@ -40,9 +40,9 @@
             aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Avançar Etapa - Usuários</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="modal-header position-relative justify-content-center">
+                        <h2 class="modal-title">Editar UF - Usuários</h2>
+                        <button type="button" class="btn-close position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Fechar"></button>
                     </div>
                     <div class="modal-body">
                         {{ usuario.cpf }} - {{ usuario.nome }} - {{ usuario.email }} - {{ usuario.remember_token }}

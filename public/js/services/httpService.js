@@ -1,6 +1,6 @@
 app.service('httpService', ['$rootScope', '$http', function ($rootScope, $http) {
 
-    this.get = function ($url) {
+    this.getAll = function ($url) {
         var arr = [];
         $http.get($url)
             .then(function (response) {
@@ -10,7 +10,7 @@ app.service('httpService', ['$rootScope', '$http', function ($rootScope, $http) 
         return arr
     }
 
-    this.getUnique = function ($url) {
+    this.get = function ($url) {
         var obj = {};
         $http.get($url)
             .then(function (response) {

@@ -34,6 +34,14 @@ class DAO
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    function describe($qry, $class)
+    {
+        $stmt = self::$db->query($qry);
+        $this->container->logger->info($qry);
+        return $stmt->fetchAll(PDO::FETCH_CLASS, $class);
+    }
+   
+
     function update($qry, $param)
     {
         $stmt = self::$db->prepare($qry);

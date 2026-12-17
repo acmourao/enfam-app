@@ -5,10 +5,16 @@
 <link rel="stylesheet" href="http://enfam-app:8083/css/cover.css" />
 
 <style>
-    body {
+    /* body {
         background-image: url('http://enfam-app:8083/img/bg.jpg');
         background-repeat: no-repeat;
         background-attachment: fixed;
         background-size: cover;
+    } */
+
+    body {
+        /* --bs-bg-opacity: .15; */
+        /* background-color: rgba(var(--bs-success-rgb), var(--bs-bg-opacity)) !important; */ */
+        background-color: linear-gradient(180deg, rgba($white, .15), rgba($white, 0));
     }
 </style>

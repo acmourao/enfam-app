@@ -11,7 +11,7 @@
     <?php require INCL_PATH . 'css_config.php' ?>
 </head>
 
-<body class="rounded mx-auto d-block" style="width:100%">
+<body class="rounded mx-auto d-block" style="width:100%" p-3 mb-2 bg-body-secondary>
     <div class="container p-1 bg-secundary text-white text-center">
         <img class="img-fluid" src="http://enfam-app:8083/img/logo.png" height=auto>
         <h4>Escola Nacional de Formação de Magistrados</h4>
@@ -28,7 +28,7 @@
                                 <li><a class="dropdown-item"
                                         href="/listar_usuarios">Listar</a>
                                 </li>
-                                <li><a class="dropdown-item" href="/views/form_edit_usuario.php">Cadastrar</a></li>
+                                <li><a class="dropdown-item" href="/editar_usuario/0">Cadastrar</a></li>
                                 <li><a class="dropdown-item" href="#">Autorizar</a></li>
                             </ul>
                         </li>

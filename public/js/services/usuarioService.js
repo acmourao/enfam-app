@@ -1,11 +1,11 @@
 app.service('usuarioService', ['httpService', function ($httpService) {
 
-    this.get = function () {
-        return $httpService.get("/usuarios")
+    this.getAll = function () {
+        return $httpService.getAll("/usuarios")
     }
 
-    this.getUnique = function ($id) {
-        return $httpService.getUnique('/usuario/' + $id)
+    this.get = function ($id) {
+        return $httpService.get('/usuario/' + $id)
     }
 
     this.save = function ($req) {

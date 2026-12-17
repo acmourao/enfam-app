@@ -1,21 +1,21 @@
 app.service('cadastroService', ['usuarioService', 'estadoService', function ($usuarioService, $estadoService) {
 
     this.getUsuarios = function () {
-        return $usuarioService.get();
+        return $usuarioService.getAll();
     }
 
-    this.getUsuarioUnique = function ($id) {
-        return $usuarioService.getUnique($id);
+    this.getUsuario = function ($id) {
+        return $usuarioService.get($id);
     }
     this.getEstados = function () {
-        return $estadoService.get();
+        return $estadoService.getAll();
     }
 
-    this.getEstadoUnique = function ($id) {
-        return $estadoService.getUnique($id);
+    this.getEstado = function ($id) {
+        return $estadoService.get($id);
     }
 
-    this.save = function ($req) {
+    this.saveUsuario = function ($req) {
         return $usuarioService.save($req);
     }
 

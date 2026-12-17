@@ -11,7 +11,7 @@ use Phroute\Phroute\Exception\HttpRouteNotFoundException;
 use EnfamApp\Core\Container;
 use EnfamApp\Core\PhrouteHandlerResolver;
 use EnfamApp\Controller\{
-    HomeController,
+    ViewController,
     LoginController,
     UsuariosController,
     EstadosController
@@ -48,12 +48,13 @@ class Routes
         });
         // // Protected routes
         $this->router->group(['before' => 'validar'], function () {
-            $this->router->get('/', [HomeController::class, 'index']);
+            $this->router->get('/', [ViewController::class, 'index']);
             $this->router->get('/usuarios', [UsuariosController::class, 'index']);
             $this->router->get('/ufs', [EstadosController::class, 'index']);
             $this->router->get('/usuario/{id:\d+}', [UsuariosController::class, 'find']);
             $this->router->get('/uf/{uf:}', [EstadosController::class, 'find']);
-            $this->router->get('/listar_usuarios', [HomeController::class, 'listar_usuarios']);
+            $this->router->get('/listar_usuarios', [ViewController::class, 'listar_usuarios']);
+            $this->router->get('/editar_usuario/{id:\d+}', [ViewController::class, 'editar_usuario']);
             $this->router->get('/logoff', [LoginController::class, 'logoff']);
             $this->router->post('/usuario/save', [UsuariosController::class, 'save']);
         });

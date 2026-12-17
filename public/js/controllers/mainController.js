@@ -8,6 +8,7 @@ app.controller('mainController', ['$scope', '$interval', '$timeout',
         function callAtTimeout() {
             window.location.replace("/logoff");
             $scope.debug = null;
+            $scope.msg = null;
         }
 
         $timeout(function () { callAtTimeout() }, 72e4);

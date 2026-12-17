@@ -2,7 +2,7 @@
 
 <main>
     <div class="container-xxl bd-gutter mt-3 bd-layout" ng-controller="usuarioController"
-        ng-init="buscarUserById(<?php echo $_GET['id']; ?>)">
+        ng-init="buscarUserById(<?php echo $_SESSION['user_id']; ?>)">
         <h4>
             Cadastro do Usuário - {{usuario.id}} - {{usuario.nome}}
         </h4>

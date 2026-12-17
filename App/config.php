@@ -6,7 +6,7 @@ define("INCL_PATH", BASE_PATH . '/includes/');
 
 date_default_timezone_set('America/Sao_Paulo');
 
-define("MAX_LISTA", 12);
+define("MAX_LISTA", 15);
 
 // global $_SESSION;
 

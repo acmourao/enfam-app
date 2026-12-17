@@ -31,6 +31,13 @@ class UsuariosDAO extends DAO
         return parent::where("SELECT * FROM educaenfam.vwusuarios WHERE id = ?", [$id]);
     }
 
+    function describe()
+    {
+        return parent::describe("DESCRIBE ?", [$id]);
+    }
+
+    TestEntity::class
+
     function save(mixed $request)
     {
         print_r($request);

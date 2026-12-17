@@ -2,7 +2,7 @@
 
 namespace EnfamApp\Controller;
 
-class HomeController extends Controller
+class ViewController extends Controller
 {
 
     public static function index()
@@ -15,8 +15,9 @@ class HomeController extends Controller
         require VIEW_PATH . 'listar_usuarios.php';
     }
 
-    public static function editar_usuario()
+    public static function editar_usuario($id)
     {
+        $_SESSION['user_id'] = $id;
         require VIEW_PATH . 'form_edit_usuario.php';
     }
 
