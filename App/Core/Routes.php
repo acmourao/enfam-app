@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace EnfamApp\Core;
 
+use Phroute\Phroute\RouteParser;
 use Phroute\Phroute\RouteCollector;
 use Phroute\Phroute\Dispatcher;
 use Phroute\Phroute\Exception\HttpRouteNotFoundException;
@@ -25,7 +26,7 @@ class Routes
     public function __construct()
     {
         $this->container = Application::getInstance()->getContainer();
-        $this->router = new RouteCollector();
+        $this->router = new RouteCollector(new RouteParser());
         $this->registerRoutes();
         $resolver = new PhrouteHandlerResolver($this->container);
         $this->dispatcher = new Dispatcher($this->router->getData(), $resolver);
