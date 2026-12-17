@@ -2,7 +2,7 @@
 /*
 composer.lock
 /App/vendor
-/App/public/js/vendor
+/App/public/js/vendor/*
 !/App
 !/public
 !.env
