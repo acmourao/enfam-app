@@ -49,6 +49,10 @@ class Routes
         // // Protected routes
         $this->router->group(['before' => 'validar'], function () {
             $this->router->get('/', [HomeController::class, 'index']);
+            $this->router->get('/usuarios', [UsuariosController::class, 'index']);
+            $this->router->get('/ufs', [EstadosController::class, 'index']);
+            $this->router->get('/usuario/{id:\d+}', [UsuariosController::class, 'find']);
+            $this->router->get('/uf/{uf:}', [EstadosController::class, 'find']);
             $this->router->get('/listar_usuarios', [HomeController::class, 'listar_usuarios']);
             $this->router->get('/logoff', [LoginController::class, 'logoff']);
             $this->router->post('/usuario/save', [UsuariosController::class, 'save']);
@@ -89,12 +93,11 @@ class Routes
 
                 if (isset($_SERVER["HTTP_ACCESS_CONTROL_REQUEST_HEADERS"]))
                     header("Access-Control-Allow-Headers: {$_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']}");
-
-                //Just exit with 200 OK with the above headers for OPTIONS method
-                exit(0);
             }
             $this->dispatcher->dispatch($_SERVER['REQUEST_METHOD'], $uri_parse);
+
             $this->container->logger->info(session_id() . " " . $uri_parse);
+
             session_write_close(); // Ensure session data is saved
         } catch (HttpRouteNotFoundException $e) {
             header('HTTP/1.1 404 Página não encontrada!');

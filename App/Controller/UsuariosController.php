@@ -14,8 +14,8 @@ class UsuariosController extends Controller
     {
         parent::jsonOutput(UsuariosDAO::getInstance()->find($id));
     }
-    public static function save()
+    public static function save() : void
     {
-        return parent::jsonOutput(UsuariosDAO::getInstance()->save(parent::request()));
+        parent::jsonOutput(UsuariosDAO::getInstance()->save(parent::request()));
     }
 }

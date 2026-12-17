@@ -19,7 +19,8 @@ app.controller('usuarioController', ['$scope', 'cadastroService', function ($sco
     $scope.salvarUsuario = function () {
         $scope.msg = (cadastroService.save($scope.usuario));
         appInfo($scope.msg);
-        document.getElementById("closeModalButton").click();
+        // document.getElementById("closeModalButton").click();
+        window.location.replace("/listar_usuarios");
     }
 
 }]);

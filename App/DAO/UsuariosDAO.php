@@ -33,6 +33,7 @@ class UsuariosDAO extends DAO
 
     function save(mixed $request)
     {
+        print_r($request);
         $mysqldate = null;
         if (isset($request->nascimento)) {
             $phpdate = strtotime($request->nascimento);
