@@ -1,8 +1,6 @@
 # exclude everything except directory foo/bar
 /*
-composer.lock
-/App/vendor
-/App/public/js/vendor/*
+/public/js/vendor
 !/App
 !/public
 !.env
